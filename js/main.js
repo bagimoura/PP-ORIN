@@ -11,6 +11,17 @@ let charts = {};
 let workersAtivos = 0;
 let listasTbodyPorAlgoritmo = {};
 
+const coresPorAlgoritmo = {
+    "Bubble Sort": "#ea5878",            // Vermelho/rosa
+    "Insertion Sort": "#f69446",         // Laranja
+    "Insertion Sort Binário": "#f5dc3f", // Amarelo
+    "Selection Sort": "#a566cc",         // Roxo
+    "Shell Sort": "#4fd4b4",             // Verde água
+    "Heap Sort": "#ea52e2",              // Magenta
+    "Quick Sort": "#5078e2",             // Azul
+    "Merge Sort": "#4fc358",             // Verde
+};
+
 //habilita o botão só quando há um arquivo selecionado
 inputArquivo.addEventListener("change", () => {
     btnLimparArquivo.disabled = inputArquivo.files.length === 0;
@@ -200,9 +211,16 @@ function renderizarGraficos() {
                 }
             });
 
+            let cor = "#777777"; // Cor padrão caso adicione um algoritmo novo fora da lista
+            if (coresPorAlgoritmo[alg]) {
+                cor = coresPorAlgoritmo[alg];
+            }
+
             return {
                 label: alg,
                 data: dadosPorTamanho,
+                borderColor: cor,
+                backgroundColor: cor,
                 borderWidth: 2,
                 tension: 0.1
             };
