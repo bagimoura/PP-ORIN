@@ -1,44 +1,334 @@
-body {
-  font-family: sans-serif;
-  max-width: 1100px;
-  margin: 20px auto;
-  padding: 0 15px;
+:root {
+  --fundo: #fafafa;
+  --superficie: #ffffff;
+  --texto: #1c2a24;
+  --texto-suave: #55655d;
+  --borda: #dce5df;
+
+  --verde-900: #12302a;
+  --verde-800: #1b4332;
+  --verde-700: #2d6a4f;
+  --verde-600: #3b8160;
+  --verde-100: #e1eee6;
+  --verde-50: #f0f6f2;
+
+  --raio: 10px;
+  --sombra: 0 1px 2px rgba(18, 48, 42, 0.06), 0 4px 12px rgba(18, 48, 42, 0.05);
 }
+
+/* base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fundo);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+h1, h2, h3 {
+  color: var(--verde-800);
+  line-height: 1.25;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+  padding-left: 16px;
+  border-left: 6px solid var(--verde-700);
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 44px 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--verde-100);
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin: 0 0 10px;
+}
+
+/* controles */
 
 .controles {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
-  align-items: center;
-  margin-bottom: 20px;
-  padding: 15px;
-  background: #f4f4f4;
+  gap: 18px 20px;
+  align-items: flex-end;
+  padding: 22px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--verde-700);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.controles label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 240px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--verde-900);
+}
+
+.controles select, .controles input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--texto);
+  background: var(--fundo);
+  border: 1px solid #c3d0c8;
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.controles select:hover, .controles input[type="text"]:hover {
+  border-color: var(--verde-600);
+}
+
+/* campo de arquivo */
+.controles input[type="file"] {
+  width: 100%;
+  padding: 6px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+  background: var(--fundo);
+  border: 1px dashed #9db3a6;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.controles input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 6px 14px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--verde-800);
+  background: var(--verde-100);
+  border: 1px solid var(--verde-600);
   border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.controles input[type="file"]::file-selector-button:hover {
+  color: #fff;
+  background: var(--verde-700);
+}
+
+/* algoritmos */
+.controles fieldset {
+  flex: 1 1 240px;
+  margin: 0;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  background: var(--verde-50);
+  border: 1px solid var(--verde-100);
+  border-radius: 8px;
+}
+
+.controles legend {
+  padding: 0 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--verde-900);
+}
+
+.controles fieldset label {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--verde-700);
+  cursor: pointer;
+}
+
+/* botão e status */
+button {
+  padding: 11px 26px;
+  font: inherit;
+  font-weight: 650;
+  color: #fff;
+  background: var(--verde-800);
+  border: 1px solid var(--verde-900);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--verde-900);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  color: #e9f1ec;
+  background: #7d978a;
+  border-color: #7d978a;
+  cursor: not-allowed;
+}
+
+#status {
+  align-self: center;
+  padding: 4px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--verde-800);
+  background: var(--verde-100);
+  border-radius: 999px;
+}
+
+#status:empty {
+  display: none;
+}
+
+/* foco visível para navegação por teclado */
+select:focus-visible,
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--verde-600);
+  outline-offset: 2px;
+}
+
+.controles select:focus,
+.controles input[type="text"]:focus {
+  border-color: var(--verde-700);
+}
+
+/* tabelas */
+
+#containerTabelas {
+  display: grid;
+  gap: 28px;
+}
+
+#containerTabelas > div {
+  overflow-x: auto; /* rolagem horizontal em telas pequenas */
 }
 
 table {
   width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 30px;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  font-variant-numeric: tabular-nums;
 }
 
-th,
-td {
-  border: 1px solid #ccc;
-  padding: 8px;
+th, td {
+  padding: 11px 14px;
   text-align: center;
+  border-bottom: 1px solid var(--borda);
 }
 
 th {
-  background: #eee;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: #fff;
+  background: var(--verde-800);
+  border-bottom: none;
+  white-space: nowrap;
 }
 
+tbody tr:nth-child(even) {
+  background: var(--verde-50);
+}
+
+tbody tr:hover {
+  background: var(--verde-100);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* gráficos */
+
 .graficos {
-  display: grid;
+  display: none; /* oculto até os testes começarem */
   grid-template-columns: 1fr;
-  gap: 30px;
+  gap: 28px;
+  margin-top: 44px;
+}
+
+/* main.js preenche #containerTabelas ao clicar em "Executar Testes": enquanto ele estiver vazio, gráficos e título "Resultados" ficam ocultos. */
+#containerTabelas:not(:empty) ~ .graficos {
+  display: grid;
+}
+
+h2:has(+ #containerTabelas:empty) {
+  display: none;
 }
 
 canvas {
+  display: block;
+  width: 100%;
   max-height: 350px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--verde-700);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* responsivo */
+
+@media (max-width: 600px) {
+  body {
+    padding: 24px 14px 48px;
+  }
+
+  .controles {
+    padding: 16px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  th,
+  td {
+    padding: 9px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
