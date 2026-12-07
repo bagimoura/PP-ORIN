@@ -134,6 +134,24 @@ h3 {
   background: var(--verde-700);
 }
 
+/* campo de arquivo + botão de remover */
+.controles .campo-arquivo {
+  display: flex;
+  flex-wrap: wrap; /* o botão desce para baixo do campo quando falta espaço */
+  align-items: flex-end;
+  gap: 10px;
+  flex: 1 1 340px;
+}
+
+.controles .campo-arquivo label {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.controles .campo-arquivo .btn-secundario {
+  flex: 0 0 auto;
+}
+
 /* algoritmos */
 .controles fieldset {
   flex: 1 1 240px;
@@ -197,6 +215,26 @@ button:disabled {
   background: #7d978a;
   border-color: #7d978a;
   cursor: not-allowed;
+}
+
+/* botão secundário (remover arquivo) */
+.btn-secundario {
+  padding: 9px 16px;
+  color: var(--verde-800);
+  background: transparent;
+  border: 1px solid var(--verde-700);
+  white-space: nowrap;
+}
+
+.btn-secundario:hover:not(:disabled) {
+  color: #fff;
+  background: var(--verde-700);
+}
+
+.btn-secundario:disabled {
+  color: #8a9a92;
+  background: transparent;
+  border-color: var(--borda);
 }
 
 #status {
@@ -317,7 +355,7 @@ canvas {
     padding: 16px;
   }
 
-  button {
+  button:not(.btn-secundario) {
     width: 100%;
   }
 
