@@ -3,7 +3,6 @@ import { heapSort } from "./algoritimos/heap_sort.js";
 import { insertionSortBinario } from "./algoritimos/insertion_sort_binario.js";
 import { mergeSort } from "./algoritimos/merge_sort.js";
 import { quickSort } from "./algoritimos/quick_sort.js";
-import { radixSort } from "./algoritimos/radix_sort.js";
 import { selectionSort } from "./algoritimos/selection_sort.js";
 import { shellSort } from "./algoritimos/shell_sort.js";
 
@@ -14,7 +13,6 @@ const algoritmos = {
     "Insertion Binario Sort": insertionSortBinario,
     "Merge Sort": mergeSort,
     "Quick Sort": quickSort,
-    "Radix Sort": radixSort,
     "Selection Sort": selectionSort,
     "Shell Sort": shellSort
 };
