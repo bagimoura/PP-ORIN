@@ -4,11 +4,23 @@ const btnExecutar = document.getElementById("btnExecutar");
 const statusEl = document.getElementById("status");
 const containerTabelas = document.getElementById("containerTabelas");
 const inputArquivo = document.getElementById("arquivoTxt");
+const btnLimparArquivo = document.getElementById("btnLimparArquivo");
 
 let resultados = [];
 let charts = {};
 let workersAtivos = 0;
 let listasTbodyPorAlgoritmo = {};
+
+//habilita o botão só quando há um arquivo selecionado
+inputArquivo.addEventListener("change", () => {
+    btnLimparArquivo.disabled = inputArquivo.files.length === 0;
+});
+
+//desseleciona o arquivo
+btnLimparArquivo.addEventListener("click", () => {
+    inputArquivo.value = "";
+    btnLimparArquivo.disabled = true;
+});
 
 btnExecutar.addEventListener("click", async () => {
     const tipoEntradaSelecionado = document.getElementById("tipoEntrada").value;

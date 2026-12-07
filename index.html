@@ -26,10 +26,13 @@
             <input type="text" id="tamanhos" value="1000, 2000, 4000, 8000">
         </label>
 
-        <label>
-            Ou carregar arquivo (.txt):
-            <input type="file" id="arquivoTxt" accept=".txt">
-        </label>
+        <div class="campo-arquivo">
+            <label>
+                Ou carregar arquivo (.txt):
+                <input type="file" id="arquivoTxt" accept=".txt">
+            </label>
+            <button type="button" id="btnLimparArquivo" class="btn-secundario" disabled>Remover arquivo</button>
+        </div>
 
         <fieldset>
             <legend>Algoritmos:</legend>
