@@ -15,13 +15,14 @@ btnExecutar.addEventListener("click", async () => {
     const textoTamanhos = document.getElementById("tamanhos").value;
 
     const checkboxesMarcados = document.querySelectorAll('input[name="algoritmo"]:checked');
-    const algoritmosSelecionados = Array.from(checkboxesMarcados).map(cb => cb.value);
+    const algoritmosSelecionados = Array.from(checkboxesMarcados).map(checkbox => checkbox.value);
 
     if (algoritmosSelecionados.length === 0) {
         alert("Selecione pelo menos um algoritmo para executar.");
         return;
     }
 
+    // transforma a string de tamanhos em ints
     const tamanhos = textoTamanhos
         .split(",")
         .map(s => parseInt(s.trim(), 10))
@@ -29,7 +30,7 @@ btnExecutar.addEventListener("click", async () => {
 
     let vetorArquivo = null;
     let tipoFinal = tipoEntradaSelecionado;
-
+    // se nenhum arquvo for selecionado ele usa o tipo selecionado para gerar o vetor, caso contrairo ele le o arquivo de maneira linear
     if (inputArquivo.files.length > 0) {
         const texto = await inputArquivo.files[0].text();
 
@@ -54,7 +55,7 @@ btnExecutar.addEventListener("click", async () => {
         tipoFinal = "Arquivo";
     }
 
-    // Gera os vetores base antes, para todos os Workers receberem exatamente os mesmos dados
+    // gera os vetores base antes de gerar os workers
     const vetoresPorTamanho = {};
     for (const n of tamanhos) {
         if (vetorArquivo !== null) {

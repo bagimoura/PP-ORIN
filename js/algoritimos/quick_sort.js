@@ -30,16 +30,12 @@ export function quickSort(arr) {
         return i + 1;
     }
 
-    function ordenar(inicio, fim, profundidadeAtual) {
-        if (inicio < fim) {
-            if (profundidadeAtual > profundidadeMaxima) {
-                profundidadeMaxima = profundidadeAtual;
-            }
-
+    function ordenar(inicio, fim) {
+        if (inicio < fim){
             const indicePivo = particionar(inicio, fim);
 
-            ordenar(inicio, indicePivo - 1, profundidadeAtual + 1);
-            ordenar(indicePivo + 1, fim, profundidadeAtual + 1);
+            ordenar(inicio, indicePivo - 1);
+            ordenar(indicePivo + 1, fim);
         }
     }
 
@@ -47,7 +43,6 @@ export function quickSort(arr) {
 
     return {
         comparacoes: comparacoes,
-        movimentacoes: movimentacoes,
-        profundidadeMaxima: profundidadeMaxima
+        movimentacoes: movimentacoes
     };
 }
