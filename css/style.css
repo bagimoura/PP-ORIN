@@ -80,7 +80,7 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  flex: 1 1 240px;
+  flex: 1 1 100%; /* um campo por linha */
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--verde-900);
@@ -140,7 +140,7 @@ h3 {
   flex-wrap: wrap; /* o botão desce para baixo do campo quando falta espaço */
   align-items: flex-end;
   gap: 10px;
-  flex: 1 1 340px;
+  flex: 1 1 100%;
 }
 
 .controles .campo-arquivo label {
@@ -154,7 +154,7 @@ h3 {
 
 /* algoritmos */
 .controles fieldset {
-  flex: 1 1 240px;
+  flex: 1 1 100%;
   margin: 0;
   padding: 10px 14px 12px;
   display: flex;
