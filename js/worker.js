@@ -1,9 +1,22 @@
 import { bubbleSort } from "./algoritimos/bubble_sort.js";
+import { heapSort } from "./algoritimos/heap_sort.js";
+import { insertionSortBinario } from "./algoritimos/insertion_sort_binario.js";
+import { mergeSort } from "./algoritimos/merge_sort.js";
 import { quickSort } from "./algoritimos/quick_sort.js";
+import { radixSort } from "./algoritimos/radix_sort.js";
+import { selectionSort } from "./algoritimos/selection_sort.js";
+import { shellSort } from "./algoritimos/shell_sort.js";
+
 
 const algoritmos = {
     "Bubble Sort": bubbleSort,
-    "Quick Sort": quickSort
+    "Heap Sort": heapSort,
+    "Insertion Binario Sort": insertionSortBinario,
+    "Merge Sort": mergeSort,
+    "Quick Sort": quickSort,
+    "Radix Sort": radixSort,
+    "Selection Sort": selectionSort,
+    "Shell Sort": shellSort
 };
 
 self.onmessage = function (e) {
@@ -19,7 +32,37 @@ self.onmessage = function (e) {
         const vetorBase = vetoresPorTamanho[n];
 
         // Trava para o Bubble Sort em n muito grande
-        if (n > 50000 && nomeAlgoritmo === "Bubble Sort") {
+        if (n > 64000 && nomeAlgoritmo === "Bubble Sort") {
+            self.postMessage({
+                tipo: "resultado",
+                dado: {
+                    algoritmo: nomeAlgoritmo,
+                    n: n,
+                    tipoEntrada: tipoEntrada,
+                    tempo: "Não medido",
+                    comparacoes: "-",
+                    movimentacoes: "-"
+                }
+            });
+            continue;
+        }
+
+        if (n > 64000 && nomeAlgoritmo === "Insertion Binario Sort") {
+            self.postMessage({
+                tipo: "resultado",
+                dado: {
+                    algoritmo: nomeAlgoritmo,
+                    n: n,
+                    tipoEntrada: tipoEntrada,
+                    tempo: "Não medido",
+                    comparacoes: "-",
+                    movimentacoes: "-"
+                }
+            });
+            continue;
+        }
+
+        if (n > 64000 && nomeAlgoritmo === "Selection Sort") {
             self.postMessage({
                 tipo: "resultado",
                 dado: {
