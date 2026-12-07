@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Benchmark de Ordenação - ARQORIN</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Chart.js via CDN (gratuito e open-source) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Comparação Experimental de Ordenação</h1>
+
+    <div class="controles">
+        <label>
+            Tipo de Entrada:
+            <select id="tipoEntrada">
+                <option value="aleatorio">Aleatório</option>
+                <option value="crescente">Crescente</option>
+                <option value="decrescente">Decrescente</option>
+                <option value="quaseOrdenado">Quase Ordenado (5%)</option>
+            </select>
+        </label>
+
+        <label>
+            Tamanhos (separados por vírgula):
+            <input type="text" id="tamanhos" value="1000, 2000, 4000, 8000">
+        </label>
+
+        <label>
+            Ou carregar arquivo (.txt):
+            <input type="file" id="arquivoTxt" accept=".txt">
+        </label>
+
+        <fieldset>
+            <legend>Algoritmos:</legend>
+            <label>
+                <input type="checkbox" name="algoritmo" value="Bubble Sort" checked> Bubble Sort
+            </label>
+            <label>
+                <input type="checkbox" name="algoritmo" value="Quick Sort" checked> Quick Sort
+            </label>
+        </fieldset>
+
+        <button id="btnExecutar">Executar Testes</button>
+        <span id="status"></span>
+    </div>
+
+    <h2>Resultados</h2>
+    <div id="containerTabelas"></div>
+
+    <div class="graficos">
+        <canvas id="graficoTempo"></canvas>
+        <canvas id="graficoComparacoes"></canvas>
+        <canvas id="graficoMovimentacoes"></canvas>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

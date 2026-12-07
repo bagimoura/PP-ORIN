@@ -1,0 +1,227 @@
+import { gerarVetor } from "./gerador.js";
+
+const btnExecutar = document.getElementById("btnExecutar");
+const statusEl = document.getElementById("status");
+const containerTabelas = document.getElementById("containerTabelas");
+const inputArquivo = document.getElementById("arquivoTxt");
+
+let resultados = [];
+let charts = {};
+let workersAtivos = 0;
+let listasTbodyPorAlgoritmo = {};
+
+btnExecutar.addEventListener("click", async () => {
+    const tipoEntradaSelecionado = document.getElementById("tipoEntrada").value;
+    const textoTamanhos = document.getElementById("tamanhos").value;
+
+    const checkboxesMarcados = document.querySelectorAll('input[name="algoritmo"]:checked');
+    const algoritmosSelecionados = Array.from(checkboxesMarcados).map(cb => cb.value);
+
+    if (algoritmosSelecionados.length === 0) {
+        alert("Selecione pelo menos um algoritmo para executar.");
+        return;
+    }
+
+    const tamanhos = textoTamanhos
+        .split(",")
+        .map(s => parseInt(s.trim(), 10))
+        .filter(n => !isNaN(n) && n > 0);
+
+    let vetorArquivo = null;
+    let tipoFinal = tipoEntradaSelecionado;
+
+    if (inputArquivo.files.length > 0) {
+        const texto = await inputArquivo.files[0].text();
+
+        vetorArquivo = texto
+            .trim()
+            .split(/[\s,;]+/)
+            .filter(token => token !== "")
+            .map(Number)
+            .filter(v => !isNaN(v));
+
+        if (vetorArquivo.length === 0) {
+            alert("O arquivo selecionado não contém números válidos.");
+            return;
+        }
+
+        const maiorN = Math.max(...tamanhos);
+        if (vetorArquivo.length < maiorN) {
+            alert(`O arquivo possui apenas ${vetorArquivo.length} números, mas você pediu para testar até n = ${maiorN}.`);
+            return;
+        }
+
+        tipoFinal = "Arquivo";
+    }
+
+    // Gera os vetores base antes, para todos os Workers receberem exatamente os mesmos dados
+    const vetoresPorTamanho = {};
+    for (const n of tamanhos) {
+        if (vetorArquivo !== null) {
+            vetoresPorTamanho[n] = vetorArquivo.slice(0, n);
+        } 
+        else {
+            vetoresPorTamanho[n] = gerarVetor(n, tipoFinal);
+        }
+    }
+
+    // Limpa estado anterior
+    resultados = [];
+    containerTabelas.innerHTML = "";
+    listasTbodyPorAlgoritmo = {};
+    workersAtivos = algoritmosSelecionados.length;
+
+    statusEl.textContent = `Executando ${workersAtivos} Worker(s) em paralelo...`;
+    btnExecutar.disabled = true;
+
+    // Cria 1 tabela e 1 Web Worker para cada algoritmo selecionado
+    for (const nomeAlgoritmo of algoritmosSelecionados) {
+        criarTabelaParaAlgoritmo(nomeAlgoritmo);
+
+        const worker = new Worker("js/worker.js", { type: "module" });
+
+        worker.onerror = function (erro) {
+            console.error(`Erro no Worker (${nomeAlgoritmo}):`, erro);
+            workersAtivos--;
+            verificarConclusaoGeral();
+        };
+
+        worker.onmessage = function (e) {
+            if (e.data.tipo === "resultado") {
+                const resultado = e.data.dado;
+                resultados.push(resultado);
+                adicionarLinhaNaTabelaDoAlgoritmo(resultado);
+            } 
+            else if (e.data.tipo === "workerConcluido") {
+                worker.terminate(); // Encerra a thread deste algoritmo
+                workersAtivos--;
+                verificarConclusaoGeral();
+            }
+        };
+
+        worker.postMessage({
+            nomeAlgoritmo: nomeAlgoritmo,
+            tamanhos: tamanhos,
+            tipoEntrada: tipoFinal,
+            vetoresPorTamanho: vetoresPorTamanho
+        });
+    }
+});
+
+function criarTabelaParaAlgoritmo(nomeAlgoritmo) {
+    const bloco = document.createElement("div");
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = nomeAlgoritmo;
+    bloco.appendChild(titulo);
+
+    const tabela = document.createElement("table");
+    tabela.innerHTML = `
+        <thead>
+            <tr>
+                <th>Algoritmo</th>
+                <th>Tamanho (n)</th>
+                <th>Entrada</th>
+                <th>Tempo (ms)</th>
+                <th>Comparações</th>
+                <th>Movimentações</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    `;
+
+    const tbody = tabela.querySelector("tbody");
+    listasTbodyPorAlgoritmo[nomeAlgoritmo] = tbody;
+
+    bloco.appendChild(tabela);
+    containerTabelas.appendChild(bloco);
+}
+
+function adicionarLinhaNaTabelaDoAlgoritmo(r) {
+    const tbodyDestino = listasTbodyPorAlgoritmo[r.algoritmo];
+
+    if (!tbodyDestino) {
+        return;
+    }
+
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+        <td>${r.algoritmo}</td>
+        <td>${r.n}</td>
+        <td>${r.tipoEntrada}</td>
+        <td>${r.tempo}</td>
+        <td>${r.comparacoes}</td>
+        <td>${r.movimentacoes}</td>
+    `;
+
+    tbodyDestino.appendChild(tr);
+}
+
+function verificarConclusaoGeral() {
+    if (workersAtivos > 0) {
+        statusEl.textContent = `Executando... (${workersAtivos} Worker(s) restante(s))`;
+    } 
+    else {
+        statusEl.textContent = "Concluído!";
+        btnExecutar.disabled = false;
+        renderizarGraficos();
+    }
+}
+
+function renderizarGraficos() {
+    const validos = resultados.filter(r => typeof r.tempo === "number");
+    const tamanhosUnicos = [...new Set(validos.map(r => r.n))];
+    const algoritmosUnicos = [...new Set(validos.map(r => r.algoritmo))];
+
+    const criarDatasets = (campo) => {
+        return algoritmosUnicos.map(alg => {
+            const dadosPorTamanho = tamanhosUnicos.map(n => {
+                const item = validos.find(r => r.algoritmo === alg && r.n === n);
+
+                if (item) {
+                    return item[campo];
+                } 
+                else {
+                    return null;
+                }
+            });
+
+            return {
+                label: alg,
+                data: dadosPorTamanho,
+                borderWidth: 2,
+                tension: 0.1
+            };
+        });
+    };
+
+    desenharChart("graficoTempo", "Tempo (ms) x n", tamanhosUnicos, criarDatasets("tempo"));
+    desenharChart("graficoComparacoes", "Comparações x n", tamanhosUnicos, criarDatasets("comparacoes"));
+    desenharChart("graficoMovimentacoes", "Movimentações x n", tamanhosUnicos, criarDatasets("movimentacoes"));
+}
+
+function desenharChart(canvasId, titulo, labels, datasets) {
+    if (charts[canvasId]) {
+        charts[canvasId].destroy();
+    }
+
+    const ctx = document.getElementById(canvasId).getContext("2d");
+
+    charts[canvasId] = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: datasets
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: titulo
+                }
+            }
+        }
+    });
+}
