@@ -1,7 +1,6 @@
 export function quickSort(arr) {
     let comparacoes = 0;
     let movimentacoes = 0;
-    let profundidadeMaxima = 0;
 
     function particionar(inicio, fim) {
         const pivo = arr[fim];

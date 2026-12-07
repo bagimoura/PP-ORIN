@@ -1,38 +1,54 @@
-function swap(array, index1, index2) {
-    [array[index1], array[index2]] = [array[index2], array[index1]];
-}
+export function heapSort(arr) {
+    let comparacoes = 0;
+    let movimentacoes = 0;
+    const n = arr.length;
 
-function heapify(array, index, length = array.length) {
-    let maior = index;
-    const left = index * 2 + 1;
-    const right = index * 2 + 2;
-
-    if (left < length && array[left] > array[maior]) {
-        maior = left;
+    function trocar(indice1, indice2) {
+        const temp = arr[indice1];
+        arr[indice1] = arr[indice2];
+        arr[indice2] = temp;
     }
 
-    if (right < length && array[right] > array[maior]) {
-        maior = right;
+    function heapify(indice, tamanho) {
+        let maior = indice;
+        const esquerda = indice * 2 + 1;
+        const direita = indice * 2 + 2;
+
+        if (esquerda < tamanho) {
+            comparacoes++;
+
+            if (arr[esquerda] > arr[maior]) {
+                maior = esquerda;
+            }
+        }
+
+        if (direita < tamanho) {
+            comparacoes++;
+
+            if (arr[direita] > arr[maior]) {
+                maior = direita;
+            }
+        }
+
+        if (maior !== indice) {
+            trocar(indice, maior);
+            movimentacoes++;
+
+            heapify(maior, tamanho);
+        }
     }
 
-    if (maior !== index) {
-        swap(array, index, maior);
-        heapify(array, maior, length);
+    const inicioHeap = Math.floor(n / 2) - 1;
+    for (let i = inicioHeap; i >= 0; i--) {
+        heapify(i, n);
     }
 
-    return array;
-}
+    for (let i = n - 1; i > 0; i--) {
+        trocar(0, i);
+        movimentacoes++;
 
-function heapSort(array) {
-    for (let i = (array.length >> 1) - 1; i >= 0; i--) {
-        heapify(array, i);
+        heapify(0, i);
     }
 
-    for (let i = array.length - 1; i > 0; i--) {
-        swap(array, 0, i);
-
-        heapify(array, 0, i);
-    }
-
-  return array;
+    return { comparacoes, movimentacoes };
 }
