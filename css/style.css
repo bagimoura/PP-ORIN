@@ -324,6 +324,36 @@ tbody tr:last-child td {
   margin-top: 44px;
 }
 
+.controle-barras {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.controle-barras label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--verde-900);
+}
+
+.controle-barras select {
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--texto);
+  background: var(--fundo);
+  border: 1px solid #c3d0c8;
+  border-radius: 8px;
+}
+
 /* main.js preenche #containerTabelas ao clicar em "Executar Testes": enquanto ele estiver vazio, gráficos e título "Resultados" ficam ocultos. */
 #containerTabelas:not(:empty) ~ .graficos {
   display: grid;

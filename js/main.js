@@ -5,6 +5,8 @@ const statusEl = document.getElementById("status");
 const containerTabelas = document.getElementById("containerTabelas");
 const inputArquivo = document.getElementById("arquivoTxt");
 const btnLimparArquivo = document.getElementById("btnLimparArquivo");
+const selectTamanhoBarras = document.getElementById("selectTamanhoBarras");
+
 
 let resultados = [];
 let charts = {};
@@ -14,7 +16,7 @@ let listasTbodyPorAlgoritmo = {};
 const coresPorAlgoritmo = {
     "Bubble Sort": "#ea5878",            // Vermelho/rosa
     "Insertion Sort": "#f69446",         // Laranja
-    "Insertion Sort Binário": "#f5dc3f", // Amarelo
+    "Insertion Sort Binario": "#f5dc3f", // Amarelo
     "Selection Sort": "#a566cc",         // Roxo
     "Shell Sort": "#4fd4b4",             // Verde água
     "Heap Sort": "#ea52e2",              // Magenta
@@ -25,6 +27,10 @@ const coresPorAlgoritmo = {
 //habilita o botão só quando há um arquivo selecionado
 inputArquivo.addEventListener("change", () => {
     btnLimparArquivo.disabled = inputArquivo.files.length === 0;
+});
+
+selectTamanhoBarras.addEventListener("change", () => {
+    renderizarGraficoBarras();
 });
 
 //desseleciona o arquivo
@@ -230,6 +236,8 @@ function renderizarGraficos() {
     desenharChart("graficoTempo", "Tempo (ms) x n", tamanhosUnicos, criarDatasets("tempo"));
     desenharChart("graficoComparacoes", "Comparações x n", tamanhosUnicos, criarDatasets("comparacoes"));
     desenharChart("graficoMovimentacoes", "Movimentações x n", tamanhosUnicos, criarDatasets("movimentacoes"));
+    preencherSeletorBarras(tamanhosUnicos);
+    renderizarGraficoBarras();
 }
 
 function desenharChart(canvasId, titulo, labels, datasets) {
@@ -251,6 +259,83 @@ function desenharChart(canvasId, titulo, labels, datasets) {
                 title: {
                     display: true,
                     text: titulo
+                }
+            }
+        }
+    });
+        
+}
+
+function preencherSeletorBarras(tamanhosUnicos) {
+    selectTamanhoBarras.innerHTML = "";
+
+    for (const n of tamanhosUnicos) {
+        const option = document.createElement("option");
+        option.value = n;
+        option.textContent = "n = " + n;
+        selectTamanhoBarras.appendChild(option);
+    }
+
+    // Seleciona por padrão o maior tamanho testado
+    if (tamanhosUnicos.length > 0) {
+        selectTamanhoBarras.value = tamanhosUnicos[tamanhosUnicos.length - 1];
+    }
+}
+
+function renderizarGraficoBarras() {
+    const nSelecionado = Number(selectTamanhoBarras.value);
+
+    if (!nSelecionado) {
+        return;
+    }
+
+    const dadosDoTamanho = resultados.filter(r => r.n === nSelecionado && typeof r.tempo === "number");
+    const labels = dadosDoTamanho.map(r => r.algoritmo);
+    const tempos = dadosDoTamanho.map(r => r.tempo);
+
+    const cores = labels.map(alg => {
+        if (coresPorAlgoritmo[alg]) {
+            return coresPorAlgoritmo[alg];
+        } 
+        else {
+            return "#777777";
+        }
+    });
+
+    if (charts["graficoBarras"]) {
+        charts["graficoBarras"].destroy();
+    }
+
+    let tipoEntradaTexto = "";
+    if (dadosDoTamanho.length > 0) {
+        tipoEntradaTexto = dadosDoTamanho[0].tipoEntrada;
+    }
+
+    const ctx = document.getElementById("graficoBarras").getContext("2d");
+
+    charts["graficoBarras"] = new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "Tempo (ms)",
+                    data: tempos,
+                    backgroundColor: cores,
+                    borderColor: cores,
+                    borderWidth: 1
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: `Comparação de Tempo (ms) — n = ${nSelecionado} (${tipoEntradaTexto})`
                 }
             }
         }

@@ -43,7 +43,10 @@
                 <input type="checkbox" name="algoritmo" value="Heap Sort" checked> Heap Sort
             </label>
             <label>
-                <input type="checkbox" name="algoritmo" value="Insertion Binario Sort" checked> Insertion Binario Sort
+                <input type="checkbox" name="algoritmo" value="Insertion Sort Binario" checked> Insertion Sort Binario
+            </label>
+            <label>
+                <input type="checkbox" name="algoritmo" value="Insertion Sort" checked> Insertion Sort
             </label>
             <label>
                 <input type="checkbox" name="algoritmo" value="Merge Sort" checked> Merge Sort
@@ -70,6 +73,14 @@
         <canvas id="graficoTempo"></canvas>
         <canvas id="graficoComparacoes"></canvas>
         <canvas id="graficoMovimentacoes"></canvas>
+
+        <div class="controle-barras">
+            <label>
+                Tamanho (n) para o Gráfico de Barras:
+                <select id="selectTamanhoBarras"></select>
+            </label>
+        </div>
+        <canvas id="graficoBarras"></canvas>
     </div>
 
     <script type="module" src="js/main.js"></script>

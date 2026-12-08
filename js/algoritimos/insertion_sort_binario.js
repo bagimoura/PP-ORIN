@@ -11,10 +11,7 @@ export function insertionSortBinario(arr) {
             const mid = Math.floor(low + (high - low) / 2);
             comparacoes++;
 
-            if (item === arr[mid]) {
-                return mid + 1;
-            } 
-            else if (item > arr[mid]) {
+            if (item >= arr[mid]) {
                 low = mid + 1;
             } 
             else {

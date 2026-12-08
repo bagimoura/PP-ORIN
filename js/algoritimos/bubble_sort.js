@@ -14,13 +14,13 @@ export function bubbleSort(arr) {
                 arr[j] = arr[j + 1];
                 arr[j + 1] = temp;
 
-                movimentacoes++; // Regra: cada troca conta 1
+                movimentacoes++;
                 trocou = true;
             }
         }
 
         if (!trocou) {
-            break; // Otimização com flag para o melhor caso O(n)
+            break;
         }
     }
 

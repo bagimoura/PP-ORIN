@@ -1,6 +1,7 @@
 import { bubbleSort } from "./algoritimos/bubble_sort.js";
 import { heapSort } from "./algoritimos/heap_sort.js";
 import { insertionSortBinario } from "./algoritimos/insertion_sort_binario.js";
+import { insertionSort } from "./algoritimos/insertion_sort.js";
 import { mergeSort } from "./algoritimos/merge_sort.js";
 import { quickSort } from "./algoritimos/quick_sort.js";
 import { selectionSort } from "./algoritimos/selection_sort.js";
@@ -10,7 +11,8 @@ import { shellSort } from "./algoritimos/shell_sort.js";
 const algoritmos = {
     "Bubble Sort": bubbleSort,
     "Heap Sort": heapSort,
-    "Insertion Binario Sort": insertionSortBinario,
+    "Insertion Sort Binario": insertionSortBinario,
+    "Insertion Sort": insertionSort,
     "Merge Sort": mergeSort,
     "Quick Sort": quickSort,
     "Selection Sort": selectionSort,
@@ -45,7 +47,7 @@ self.onmessage = function (e) {
             continue;
         }
 
-        if (n > 64000 && nomeAlgoritmo === "Insertion Binario Sort") {
+        if (n > 64000 && nomeAlgoritmo === "Insertion Sort Binario") {
             self.postMessage({
                 tipo: "resultado",
                 dado: {
@@ -61,6 +63,20 @@ self.onmessage = function (e) {
         }
 
         if (n > 64000 && nomeAlgoritmo === "Selection Sort") {
+            self.postMessage({
+                tipo: "resultado",
+                dado: {
+                    algoritmo: nomeAlgoritmo,
+                    n: n,
+                    tipoEntrada: tipoEntrada,
+                    tempo: "Não medido",
+                    comparacoes: "-",
+                    movimentacoes: "-"
+                }
+            });
+            continue;
+        }
+        if (n > 64000 && nomeAlgoritmo === "Insertion Sort") {
             self.postMessage({
                 tipo: "resultado",
                 dado: {

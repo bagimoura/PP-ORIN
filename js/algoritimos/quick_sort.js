@@ -16,7 +16,7 @@ export function quickSort(arr) {
                 arr[i] = arr[j];
                 arr[j] = temp;
 
-                movimentacoes++; // Regra: cada troca conta 1
+                movimentacoes++;
             }
         }
 
@@ -24,7 +24,7 @@ export function quickSort(arr) {
         arr[i + 1] = arr[fim];
         arr[fim] = temp;
 
-        movimentacoes++; // Troca que posiciona o pivô
+        movimentacoes++;
 
         return i + 1;
     }
@@ -38,7 +38,7 @@ export function quickSort(arr) {
         }
     }
 
-    ordenar(0, arr.length - 1, 1);
+    ordenar(0, arr.length - 1);
 
     return {
         comparacoes: comparacoes,
